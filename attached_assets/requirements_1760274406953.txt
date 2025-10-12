@@ -1,0 +1,11 @@
+streamlit
+langchain
+langchain-community
+langchain-groq
+chromadb
+duckduckgo-search
+ddgs
+requests
+beautifulsoup4
+python-dotenv
+pandas
