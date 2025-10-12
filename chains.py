@@ -1,5 +1,7 @@
 import os
 from langchain_groq import ChatGroq
+from langchain_openai import ChatOpenAI
+from langchain_anthropic import ChatAnthropic
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.exceptions import OutputParserException
@@ -8,8 +10,42 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Chain:
-    def __init__(self):
-        self.llm = ChatGroq(temperature=0, groq_api_key=os.getenv("GROQ_API_KEY"), model_name="llama-3.3-70b-versatile")
+    def __init__(self, provider: str = "groq", model: str | None = None):
+        """
+        Initialize the LLM chain with specified provider and model.
+        
+        Args:
+            provider: One of "groq", "openai", or "anthropic"
+            model: Optional model name. If None, uses provider default.
+        """
+        self.provider = provider
+        
+        if provider == "groq":
+            default_model = "llama-3.3-70b-versatile"
+            self.llm = ChatGroq(
+                temperature=0, 
+                groq_api_key=os.getenv("GROQ_API_KEY"), 
+                model_name=model or default_model
+            )
+        elif provider == "openai":
+            # the newest OpenAI model is "gpt-5" which was released August 7, 2025.
+            # do not change this unless explicitly requested by the user
+            default_model = "gpt-5"
+            self.llm = ChatOpenAI(
+                temperature=0,
+                api_key=os.getenv("OPENAI_API_KEY"),
+                model=model or default_model
+            )
+        elif provider == "anthropic":
+            # The newest Anthropic model is "claude-sonnet-4-20250514"
+            default_model = "claude-sonnet-4-20250514"
+            self.llm = ChatAnthropic(
+                temperature=0,
+                api_key=os.getenv("ANTHROPIC_API_KEY"),
+                model=model or default_model
+            )
+        else:
+            raise ValueError(f"Unsupported provider: {provider}. Choose from: groq, openai, anthropic")
 
     def extract_job(self, cleaned_text):
         prompt_extract = PromptTemplate.from_template(
