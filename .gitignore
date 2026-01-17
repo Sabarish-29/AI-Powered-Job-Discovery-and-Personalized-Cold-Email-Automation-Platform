@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Env
+.env
+
+# Replit local state
+.local/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Data/artifacts
+outputs/
+vectorstore_v2/
+vectorstore_autogen/
+
+# OS
+.DS_Store
+Thumbs.db

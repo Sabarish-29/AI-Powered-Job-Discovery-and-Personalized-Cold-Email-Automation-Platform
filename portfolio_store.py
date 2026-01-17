@@ -14,7 +14,10 @@ VECTORSTORE_DIR_FALLBACK = os.path.join(BASE_DIR, "vectorstore_autogen")
 
 
 class Portfolio:
-    def __init__(self, file_path: str = os.path.join("app", "resource", "my_portfolio.csv")) -> None:
+    def __init__(self, file_path: str | None = None) -> None:
+        if file_path is None:
+            # Use absolute path relative to this file's location
+            file_path = os.path.join(os.path.dirname(__file__), "app", "resource", "my_portfolio.csv")
         self.file_path = file_path
         self.data = pd.read_csv(file_path)
         try:
