@@ -6,6 +6,7 @@ __pycache__/
 
 # Env
 .env
+attached_assets/*.env
 
 # Replit local state
 .local/
